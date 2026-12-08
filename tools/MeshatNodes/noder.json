@@ -1,0 +1,311 @@
+{
+  "prefix": "SE-NYO-",
+  "fetchedAtUtc": "2026-10-26T17:31:10.7098281Z",
+  "count": 11,
+  "nodes": [
+    {
+      "id": "0a5ef1f0-6747-4a0d-86d8-97c8a1fdb6a2",
+      "name": "SE-NYO-Bryng-RoomServer",
+      "publicKey": "39c50a2d3bd65c055e244f9c94baa39428cb71c67b947e3ed2cb89188d5c2457",
+      "nodeType": 3,
+      "nodeTypeName": "room_server",
+      "isObserver": true,
+      "observerId": "f8776e0e-59f6-4613-b168-1538e52e2b87",
+      "lat": 58.75678,
+      "lng": 17.07786,
+      "radio": "869.618,62.5,8",
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793034734130
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 5,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T17:12:14.1300000Z"
+    },
+    {
+      "id": "1df1b7f7-c483-42df-9ecb-cddaa685d2b2",
+      "name": "SE-NYO-Bryng-SolarP1",
+      "publicKey": "1aa4cb0e6afa625859737fe15c922495cbef5df305359b2688235d81a150312f",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.75684,
+      "lng": 17.077607,
+      "radio": "869.618,62.5,8",
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793035049896
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 3,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T17:17:29.8960000Z"
+    },
+    {
+      "id": "c6360e4f-2146-430f-a874-2f87b2f30f6b",
+      "name": "SE-NYO-DF-Test1",
+      "publicKey": "d3e735391586f078a2bf1a5c8d5f3f1e2cec16c464714fccc764541a34522aa4",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.728272,
+      "lng": 17.07319,
+      "radio": "869.618,62.5,8",
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793035713116
+        },
+        {
+          "iata": "KSD",
+          "lastHeard": 1792494663657
+        },
+        {
+          "iata": "ORB",
+          "lastHeard": 1792494659043
+        },
+        {
+          "iata": "LPI",
+          "lastHeard": 1792494622148
+        },
+        {
+          "iata": "KLR",
+          "lastHeard": 1792494619626
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 6,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T17:28:33.1160000Z"
+    },
+    {
+      "id": "81f566dc-e263-48d4-be8a-37d6408c933e",
+      "name": "SE-NYO-EKEB-01",
+      "publicKey": "aad71d391ba41839585b8f84cd2894755fc59caa2c14be0a81ade20cab2ab76e",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.778072,
+      "lng": 17.002062,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793034082839
+        },
+        {
+          "iata": "ORB",
+          "lastHeard": 1792494158485
+        },
+        {
+          "iata": "KSD",
+          "lastHeard": 1792494157988
+        },
+        {
+          "iata": "BLE",
+          "lastHeard": 1792494106954
+        },
+        {
+          "iata": "KLR",
+          "lastHeard": 1792494105108
+        },
+        {
+          "iata": "LPI",
+          "lastHeard": 1792494104260
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 5,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T17:01:22.8390000Z"
+    },
+    {
+      "id": "f07278d7-470b-41c3-97c2-3c584f777d64",
+      "name": "SE-NYO-Malmbryggs-01",
+      "publicKey": "902d45c784bb1724449139762e85216592df4153e5afdf33d2dea7492cfc4c70",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.757553,
+      "lng": 17.051567,
+      "radio": "869.618,62.5,8",
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793032519170
+        },
+        {
+          "iata": "STO",
+          "lastHeard": 1791515009034
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 12,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T16:35:19.1700000Z"
+    },
+    {
+      "id": "21af4267-2a49-46a9-8938-81f230a2ef3d",
+      "name": "SE-NYO-Orstig",
+      "publicKey": "4796bdc003892fcd8b0f12afc0c6a81ab9f6ea6c151e5688a09295a976bf5094",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.728257,
+      "lng": 17.073336,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793028515661
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 6,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T15:28:35.6610000Z"
+    },
+    {
+      "id": "aef1a7ba-4825-4de8-bffd-ff8cb6254936",
+      "name": "SE-NYO-Rosvalla",
+      "publicKey": "c368f89d67928606c5376784c0f4078aca83a30bf7b04759aeb3854b837012ca",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.74981,
+      "lng": 17.040926,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1792982534932
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 5,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T02:42:14.9320000Z"
+    },
+    {
+      "id": "8ca32ba4-5806-4305-b6ee-ada1d3ec6d96",
+      "name": "SE-NYO-RP-TEST-1",
+      "publicKey": "5197652fd9e0a9a3444f18423f1b713427bf69663df89a772930f7a46935a1f1",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.75711,
+      "lng": 17.0383,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1792901007415
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 2,
+      "stale": true,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-25T04:03:27.4150000Z"
+    },
+    {
+      "id": "a670b5be-0a38-4c96-8598-b27ee9298206",
+      "name": "SE-NYO-RP-TEST-2",
+      "publicKey": "defa333ea072cfc5083e03a673a84141f51615ec2e1b96e9a62897de7b5cb87d",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.757132,
+      "lng": 17.038347,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1792812324116
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 6,
+      "stale": true,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-24T03:25:24.1160000Z"
+    },
+    {
+      "id": "950a340a-0359-411b-be94-bd9c3ad74aa2",
+      "name": "SE-NYO-STEN-01",
+      "publicKey": "a09ce016eed3b5c92434ca0729cd14d4512090f3456f384df179e5759ca6fbc7",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.75712,
+      "lng": 17.03834,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1793018661139
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 6,
+      "stale": false,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-26T12:44:21.1390000Z"
+    },
+    {
+      "id": "d7889da7-59a3-42e1-a1dd-075a76433607",
+      "name": "SE-NYO-Vallsund-01",
+      "publicKey": "cab0f1b5e72786eb81de1a2119cfc46b6b8697949720cc19361de2e3f8edb6b4",
+      "nodeType": 2,
+      "nodeTypeName": "repeater",
+      "isObserver": false,
+      "observerId": null,
+      "lat": 58.741636,
+      "lng": 16.941881,
+      "radio": null,
+      "defaultScope": null,
+      "iatas": [
+        {
+          "iata": "NYO",
+          "lastHeard": 1792901951299
+        }
+      ],
+      "neighborIds": null,
+      "knownNeighborCount": 1,
+      "stale": true,
+      "possiblyForeign": false,
+      "lastHeardUtc": "2026-10-25T04:19:11.2990000Z"
+    }
+  ]
+}
