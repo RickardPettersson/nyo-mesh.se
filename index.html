@@ -7,7 +7,7 @@
 <meta name="description" content="Nyköping MeshCore-nätverk – ett lokalt, ideellt mesh-nätverk över LoRa som fungerar utan mobilnät och internet. Läs om tekniken, hårdvaran och hur du kommer igång.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="css/styles.css" rel="stylesheet">
 </head>
@@ -272,7 +272,7 @@
 <section id="kom-igang" class="section section-dark">
   <div class="container">
     <p class="eyebrow eyebrow-light">Kom igång</p>
-    <h2 class="section-title">Fem steg in i nätverket</h2>
+    <h2 class="section-title">Sex steg in i nätverket</h2>
     <p class="lead-text section-lead">Räkna med en kväll från uppackning till första meddelandet. Har du frågor på vägen finns vi i Discord.</p>
     <div class="row g-4">
       <div class="col-md-6 col-lg-4">
@@ -311,6 +311,14 @@
         </div>
       </div>
       <div class="col-md-6 col-lg-4">
+        <div class="step">
+          <div class="step-num">06</div>
+          <h3 class="card-title">Ställ in repeatern</h3>
+          <p class="card-text">Bygger du en fast nod? Använd våra radio- och fördröjningsvärden, så samverkar den med resten av nätet från start.</p>
+          <a href="#repeater-installningar" class="step-link">Se inställningarna →</a>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
         <div class="step step-highlight">
           <div class="step-num">NÄSTA</div>
           <h3 class="card-title">Bygg en egen repeater</h3>
@@ -318,6 +326,129 @@
           <a href="#lankar" class="step-link">Hör av dig →</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPEATER-INSTÄLLNINGAR ============ -->
+<section id="repeater-installningar" class="section section-sand">
+  <div class="container">
+    <div class="row g-5 align-items-end mb-5">
+      <div class="col-lg-7">
+        <p class="eyebrow">Repeater</p>
+        <h2 class="section-title">Inställningar för en ny repeater</h2>
+        <p class="lead-text mb-0">Så här är våra repeatrar konfigurerade. Använder du samma värden pratar din nod direkt med resten av nätet. Allt utom namnet och de två fördröjningarna är identiskt på alla noder.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="callout cfg-intro-note">
+          <p class="card-text mb-0">Kommandona skrivs i MeshCores konsol, ett per rad, och grupperna tas i ordning. <strong class="callout-strong">Två omstarter ingår</strong> – de är utmärkta nedan och behövs för att värdena ska slå igenom.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cfg-list">
+
+      <article class="cfg-group">
+        <div class="cfg-head">
+          <span class="cfg-step">01</span>
+          <h3 class="cfg-title">Radio</h3>
+          <span class="cfg-tag">EU/UK Narrow</span>
+        </div>
+        <dl class="cfg-rows">
+          <div class="cfg-row"><dt>Frekvens</dt><dd>869.618 MHz</dd></div>
+          <div class="cfg-row"><dt>Bandbredd</dt><dd>62.5 kHz</dd></div>
+          <div class="cfg-row"><dt>Spreading factor</dt><dd>8</dd></div>
+          <div class="cfg-row"><dt>Coding rate</dt><dd>8</dd></div>
+          <div class="cfg-row"><dt>Sändeffekt</dt><dd>22 dBm</dd></div>
+          <div class="cfg-row"><dt>Duty cycle</dt><dd>10 %</dd></div>
+        </dl>
+        <pre class="cfg-cmd"><code>set radio 869.618,62.5,8,8
+set tx 22
+set dutycycle 10</code></pre>
+      </article>
+
+      <article class="cfg-group">
+        <div class="cfg-head">
+          <span class="cfg-step">02</span>
+          <h3 class="cfg-title">Namn och adressering</h3>
+        </div>
+        <dl class="cfg-rows">
+          <div class="cfg-row"><dt>Namn</dt><dd>SE-NYO-placering</dd></div>
+          <div class="cfg-row"><dt>Hash-storlek</dt><dd>3 byte</dd></div>
+        </dl>
+        <pre class="cfg-cmd"><code>set name SE-NYO-placering
+set path.hash.mode 2</code></pre>
+        <p class="cfg-note">Byt ut <code>placering</code> mot var noden sitter, till exempel <code>SE-NYO-Brandholmen</code>. Då syns det direkt på kartan och i grannlistor var i Nyköping noden står.</p>
+      </article>
+
+      <article class="cfg-group">
+        <div class="cfg-head">
+          <span class="cfg-step">03</span>
+          <h3 class="cfg-title">Adverts</h3>
+        </div>
+        <dl class="cfg-rows">
+          <div class="cfg-row"><dt>Flood adverts</dt><dd>23 h</dd></div>
+          <div class="cfg-row"><dt>Zero-hop advert</dt><dd>70 min</dd></div>
+        </dl>
+        <pre class="cfg-cmd"><code>set flood.advert.interval 23
+set advert.interval 70</code></pre>
+        <div class="cfg-reboot"><span class="cfg-reboot-dot"></span><span>Starta om noden med <code>reboot</code> innan du går vidare.</span></div>
+      </article>
+
+      <article class="cfg-group">
+        <div class="cfg-head">
+          <span class="cfg-step">04</span>
+          <h3 class="cfg-title">Kvittenser och fördröjningar</h3>
+        </div>
+        <dl class="cfg-rows">
+          <div class="cfg-row"><dt>Multi ack</dt><dd>På</dd></div>
+          <div class="cfg-row"><dt>Mottagningsfördröjning</dt><dd>Av</dd></div>
+          <div class="cfg-row"><dt>Txdelay</dt><dd>0.5</dd></div>
+          <div class="cfg-row"><dt>Direct txdelay</dt><dd>0.3</dd></div>
+        </dl>
+        <pre class="cfg-cmd"><code>set multi.acks 1
+set rxdelay 0
+set txdelay 0.5
+set direct.txdelay 0.3</code></pre>
+        <p class="cfg-note">Vänta ett par dygn och kör sedan <code>neighbors</code>. Antalet kända repeatergrannar avgör vilka fördröjningar noden ska ha – ju fler grannar, desto mer utspridda sändningar.</p>
+        <div class="cfg-tablewrap">
+          <table class="cfg-table">
+            <thead>
+              <tr><th scope="col">Kända repeatergrannar</th><th scope="col">txdelay</th><th scope="col">direct.txdelay</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0–1</td><td class="cfg-num">0.3</td><td class="cfg-num">0.1</td></tr>
+              <tr class="is-start"><td>2–4 <span class="cfg-start-tag">startvärde</span></td><td class="cfg-num">0.5</td><td class="cfg-num">0.3</td></tr>
+              <tr><td>5–9</td><td class="cfg-num">1.0</td><td class="cfg-num">0.5</td></tr>
+              <tr><td>10–14</td><td class="cfg-num">1.5</td><td class="cfg-num">1.0</td></tr>
+              <tr><td>15 eller fler</td><td class="cfg-num">2.0</td><td class="cfg-num">2.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cfg-reboot"><span class="cfg-reboot-dot"></span><span>Har du justerat värdena? Starta om med <code>reboot</code> igen.</span></div>
+      </article>
+
+      <article class="cfg-group">
+        <div class="cfg-head">
+          <span class="cfg-step">05</span>
+          <h3 class="cfg-title">Regioner</h3>
+        </div>
+        <p class="cfg-note">Sätt minst <code>eu</code>, <code>europe</code>, <code>se</code>, <code>se04</code> och <code>se0480</code>.</p>
+        <pre class="cfg-cmd"><code>region allowf *
+region def eu|* europe|eu se se04 se0480
+region save</code></pre>
+        <p class="cfg-note">Når repeatern ända ner till Oxelösund lägger du till <code>se0481</code> sist i <code>region def</code>-raden.</p>
+      </article>
+
+      <article class="cfg-group">
+        <div class="cfg-head">
+          <span class="cfg-step">06</span>
+          <h3 class="cfg-title">Klocka</h3>
+        </div>
+        <p class="cfg-note">Sista steget är att ställa klockan, så att tidsstämplar och vägval stämmer med resten av nätet.</p>
+        <pre class="cfg-cmd"><code>clock sync</code></pre>
+      </article>
+
     </div>
   </div>
 </section>
@@ -399,7 +530,7 @@
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">Vad krävs för att sätta upp en repeater?</button></h3>
-            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">En LoRa-enhet, batteri, liten solpanel, antenn och ett vädertätt hölje – samt en hög och säker placering med fastighetsägarens godkännande. Vi hjälper gärna till med planering och konfiguration.</div></div>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">En LoRa-enhet, batteri, liten solpanel, antenn och ett vädertätt hölje – samt en hög och säker placering med fastighetsägarens godkännande. Vi hjälper gärna till med planering och konfiguration. Våra konfigurationsvärden finns under <a href="#repeater-installningar">Inställningar för en ny repeater</a>.</div></div>
           </div>
           <div class="accordion-item">
             <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">Vi är en förening eller kommunal verksamhet – kan vi samarbeta?</button></h3>
@@ -427,6 +558,7 @@
         <div class="footer-links">
           <a href="#meshcore">Vad är MeshCore</a>
           <a href="#kom-igang">Kom igång</a>
+          <a href="#repeater-installningar">Repeater-inställningar</a>
           <a href="#faq">Vanliga frågor</a>
         </div>
       </div>

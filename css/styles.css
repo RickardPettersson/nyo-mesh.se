@@ -23,6 +23,7 @@
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-lg: 22px;
   --radius: 16px;
@@ -155,6 +156,74 @@ html { scroll-behavior: smooth; }
 .step-link { font-size: 15px; font-weight: 600; color: var(--lime); }
 .step-link:hover { color: #fff; }
 
+
+/* ---------- Repeater-inställningar ---------- */
+.cfg-intro-note { background: var(--surface); }
+/* minmax(0, 1fr): utan den tar kolumnen tabellens min-width som golv,
+   wrappen slutar klippa och hela sidan får horisontell scroll på mobil. */
+.cfg-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.cfg-group {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: clamp(22px, 3vw, 32px);
+}
+.cfg-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.cfg-step {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--green); color: var(--lime);
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+}
+.cfg-title { font-size: 21px; font-weight: 600; margin: 0; }
+.cfg-tag {
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+  color: var(--green); background: var(--bg-sand);
+  border-radius: 999px; padding: 5px 12px;
+}
+/* Etikett/värde-par i ett rutnät med 1px-mellanrum som ramar – samma grepp
+   som .factgrid, så raderna får linjer utan dubbla kanter. */
+.cfg-rows {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  margin: 0 0 20px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.cfg-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  background: var(--surface); padding: 12px 16px;
+}
+.cfg-row dt { font-size: 14px; color: var(--ink-faint); }
+.cfg-row dd { margin: 0; font-size: 15px; font-weight: 600; text-align: right; }
+.cfg-cmd {
+  margin: 0; padding: 18px 20px; border-radius: var(--radius);
+  background: var(--dark); color: #E7EFE4;
+  font-family: var(--font-mono); font-size: 14.5px; line-height: 1.9;
+  overflow-x: auto;
+}
+.cfg-cmd code { font: inherit; color: inherit; }
+.cfg-note { margin: 18px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--ink-mute); }
+.cfg-note:first-child { margin-top: 0; }
+.cfg-note code, .cfg-reboot code, .cfg-table code {
+  font-family: var(--font-mono); font-size: 0.95em;
+  background: var(--bg-sand); color: var(--green-dark);
+  padding: 2px 6px; border-radius: 6px;
+}
+.cfg-reboot {
+  display: flex; align-items: center; gap: 12px; margin-top: 18px;
+  padding: 14px 18px; border: 1px dashed var(--line-dashed); border-radius: var(--radius);
+  font-size: 14.5px; color: var(--ink-mute);
+}
+.cfg-reboot-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+/* Tabellen är bredare än en mobilskärm – wrappen får scrolla, inte sidan. */
+.cfg-tablewrap { margin-top: 18px; overflow-x: auto; }
+.cfg-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: 14.5px; }
+.cfg-table th, .cfg-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.cfg-table thead th {
+  font-family: var(--font-display); font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);
+}
+.cfg-table tbody tr:last-child td { border-bottom: 0; }
+.cfg-table .cfg-num { font-family: var(--font-mono); }
+.cfg-table .is-start td { background: var(--bg-sand); }
+.cfg-start-tag { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); font-weight: 600; }
 /* ---------- Länklista ---------- */
 .linklist { display: flex; flex-direction: column; gap: 16px; }
 .linkcard {
@@ -212,5 +281,6 @@ html { scroll-behavior: smooth; }
 }
 @media (max-width: 575.98px) {
   .factgrid { grid-template-columns: 1fr; }
+  .cfg-rows { grid-template-columns: 1fr; }
   .panel { padding: 24px; }
 }
